@@ -1,27 +1,32 @@
 import './hud.css';
 
 export function mountHUD(game, root = document.body) {
-  // Premium Motorsport Logo
-  const logoSVG = `
-    <svg viewBox="0 0 500 120" class="premium-logo" xmlns="http://www.w3.org/2000/svg">
-      <path d="M 180 90 L 250 20 L 320 90 L 285 90 L 250 55 L 215 90 Z" fill="#ffcc00" />
-      <path d="M 225 90 L 250 65 L 275 90 Z" fill="#111" />
-      <text x="50%" y="115" text-anchor="middle" font-family="'Oswald', sans-serif" font-weight="700" font-size="32" fill="#fff" letter-spacing="12">APEX MOTORSPORT</text>
-    </svg>
-  `;
-
   root.innerHTML = `
     <div id="loading">
+      <div class="loading-bg"></div>
       <div class="loading-viewport">
-        ${logoSVG}
+        <div class="loading-brand">
+          <img class="brand-logo" src="/apex-overdrive-logo.png" alt="Apex Overdrive" />
+          <div class="brand-tagline">
+            <span>DRIFT</span><i></i><span>CHARGE</span><i></i><span>OVERDRIVE</span>
+          </div>
+        </div>
+
         <div class="loading-container">
           <div id="loading-bar-wrap">
-            <div id="loading-bar"></div>
+            <div id="loading-bar">
+              <div class="loading-bar-shine"></div>
+            </div>
           </div>
           <div class="loading-meta">
-            <span id="loading-status">CALIBRATING TELEMETRY...</span>
+            <span id="loading-status">CALIBRATING TELEMETRY</span>
             <span id="loading-percentage">0%</span>
           </div>
+        </div>
+
+        <div class="loading-footer">
+          <span class="spinner"></span>
+          <span>LOADING RACE ASSETS</span>
         </div>
       </div>
     </div>
